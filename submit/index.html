@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit a Puzzle — cveti-geo-autism-game</title>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" style="font-size:0.95rem;font-weight:700">← Back</a>
+      <button class="btn-icon" id="themeToggle"><span id="themeIcon">☀️</span></button>
+    </div>
+  </header>
+
+  <div class="submit-page-body">
+    <h1>Submit a Connections puzzle 🧩</h1>
+    <p>
+      Create a puzzle with 4 categories of 4 words each. It'll go into a review queue
+      and show up in the game once approved. Make sure all 16 words are unique!
+    </p>
+
+    <div id="submitForm"></div>
+  </div>
+
+  <!-- Minimal theme + nickname stubs (no full app.js leaderboard needed here) -->
+  <script>
+    (function() {
+      const t = localStorage.getItem('cag_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = t === 'dark' ? '🌙' : '☀️';
+    })();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const cur  = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cag_theme', next);
+      document.getElementById('themeIcon').textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="submit.js"></script>
+</body>
+</html>

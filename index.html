@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cveti-geo-autism-game</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="site-title">cveti-geo-autism-game</span>
+      <div class="header-actions">
+        <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="btn-icon" id="leaderboardBtn" aria-label="Leaderboard" title="Leaderboard">
+          🏆
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Greeting ── -->
+  <div class="greeting">
+    Hello, <span id="nicknameDisplay">stranger</span>!
+    <button class="link-btn" id="changeNickBtn">change name</button>
+  </div>
+
+  <!-- ── Games grid ── -->
+  <main class="main-content">
+    <div class="games-grid">
+
+      <a href="games/wordle/" class="game-card">
+        <div class="game-card-icon">🔤</div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">Wordle</h2>
+          <p class="game-card-desc">Guess the 5-letter word in 6 tries.</p>
+        </div>
+      </a>
+
+      <a href="games/connections/" class="game-card">
+        <div class="game-card-icon">🧩</div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">Connections</h2>
+          <p class="game-card-desc">Find the four groups hiding in sixteen words.</p>
+        </div>
+      </a>
+
+      <a href="games/crossword/" class="game-card">
+        <div class="game-card-icon">📰</div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">Crossword</h2>
+          <p class="game-card-desc">Fill the grid using across &amp; down clues.</p>
+        </div>
+      </a>
+
+      <a href="games/trivia/" class="game-card">
+        <div class="game-card-icon">❓</div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">Trivia</h2>
+          <p class="game-card-desc">How well do you know the lore?</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="submit-section">
+      <a href="submit/" class="btn-outline">+ Submit a Connections puzzle</a>
+    </div>
+  </main>
+
+  <!-- ── Nickname Modal ── -->
+  <div class="modal-overlay hidden" id="nicknameModal">
+    <div class="modal">
+      <h2>Who are you? 👀</h2>
+      <p>Enter your nickname — it shows up on the leaderboard.</p>
+      <input type="text" id="nicknameInput" placeholder="your nickname" maxlength="20" autocomplete="off" />
+      <button class="btn-primary" id="saveNickname">Let's go →</button>
+    </div>
+  </div>
+
+  <!-- ── Leaderboard Modal ── -->
+  <div class="modal-overlay hidden" id="leaderboardModal">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <h2>🏆 Leaderboard</h2>
+        <button class="btn-icon" id="closeLeaderboard">✕</button>
+      </div>
+      <div class="leaderboard-tabs">
+        <button class="tab active" data-game="all">All</button>
+        <button class="tab" data-game="wordle">Wordle</button>
+        <button class="tab" data-game="connections">Connections</button>
+        <button class="tab" data-game="crossword">Crossword</button>
+        <button class="tab" data-game="trivia">Trivia</button>
+      </div>
+      <div class="leaderboard-content" id="leaderboardContent">
+        <p class="loading">Loading…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Firebase + App JS ── -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

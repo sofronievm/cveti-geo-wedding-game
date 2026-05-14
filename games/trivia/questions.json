@@ -1,0 +1,45 @@
+{
+  "quizzes": [
+    {
+      "id": "trivia-1",
+      "title": "The Classics",
+      "questions": [
+        {
+          "id": 1,
+          "type": "multiple_choice",
+          "question": "[Replace] What is the most iconic thing Cveti has ever said?",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "answer": "Option A"
+        },
+        {
+          "id": 2,
+          "type": "multiple_choice",
+          "question": "[Replace] Which of these is a Georg speciality?",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "answer": "Option B"
+        },
+        {
+          "id": 3,
+          "type": "typed",
+          "question": "[Replace] What is the name of the first inside joke? (case-insensitive)",
+          "answer": "example",
+          "hint": "Think back to that one time…"
+        },
+        {
+          "id": 4,
+          "type": "multiple_choice",
+          "question": "[Replace] What year did the legendary event happen?",
+          "options": ["2020", "2021", "2022", "2023"],
+          "answer": "2022"
+        },
+        {
+          "id": 5,
+          "type": "typed",
+          "question": "[Replace] Finish the quote: 'The thing about _____ is…'",
+          "answer": "everything",
+          "hint": "It's a classic line."
+        }
+      ]
+    }
+  ]
+}

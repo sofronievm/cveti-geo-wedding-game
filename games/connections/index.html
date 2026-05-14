@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connections — cveti-geo-autism-game</title>
+  <link rel="stylesheet" href="../../css/main.css" />
+</head>
+<body class="game-page">
+
+  <header class="game-header">
+    <div class="game-header-inner">
+      <a href="../../" class="back-btn" aria-label="Back">←</a>
+      <span class="game-title">Connections 🧩</span>
+      <div class="header-actions">
+        <button class="btn-icon" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+        <button class="btn-icon" id="leaderboardBtn" title="Leaderboard">🏆</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="game-body">
+    <div id="selectorSection"></div>
+    <div id="gameArea" style="display:none; width:100%; flex-direction:column; align-items:center; gap:1.25rem;"></div>
+  </div>
+
+  <!-- Nickname Modal -->
+  <div class="modal-overlay hidden" id="nicknameModal">
+    <div class="modal">
+      <h2>Who are you? 👀</h2>
+      <p>Enter your nickname — it shows up on the leaderboard.</p>
+      <input type="text" id="nicknameInput" placeholder="your nickname" maxlength="20" autocomplete="off" />
+      <button class="btn-primary" id="saveNickname">Let's go →</button>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-overlay hidden" id="leaderboardModal">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <h2>🏆 Leaderboard</h2>
+        <button class="btn-icon" id="closeLeaderboard">✕</button>
+      </div>
+      <div class="leaderboard-tabs">
+        <button class="tab active" data-game="connections">Connections</button>
+        <button class="tab" data-game="all">All games</button>
+      </div>
+      <div class="leaderboard-content" id="leaderboardContent"><p class="loading">Loading…</p></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../../js/firebase-config.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="connections.js"></script>
+</body>
+</html>

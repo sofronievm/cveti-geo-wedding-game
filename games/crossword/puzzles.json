@@ -1,0 +1,29 @@
+{
+  "puzzles": [
+    {
+      "id": "xw-1",
+      "title": "Puzzle #1 — Starter",
+      "size": 7,
+      "solution": [
+        ["C","V","E","T","I","#","#"],
+        ["#","#","#","R","#","#","#"],
+        ["#","#","#","E","#","#","#"],
+        ["G","E","O","R","G","I","S"],
+        ["#","#","#","#","#","#","#"],
+        ["#","J","O","K","E","S","#"],
+        ["#","#","#","#","#","#","#"]
+      ],
+      "clues": {
+        "across": [
+          { "number": 1,  "row": 0, "col": 0, "clue": "A name that appears in this site's URL (5)" },
+          { "number": 3,  "row": 3, "col": 0, "clue": "The other name in this site's URL + 'IS' (7)" },
+          { "number": 5,  "row": 5, "col": 1, "clue": "What this whole site is full of (5)" }
+        ],
+        "down": [
+          { "number": 1,  "row": 0, "col": 3, "clue": "The letter after Q, also what you do in Wordle (4)" },
+          { "number": 2,  "row": 0, "col": 4, "clue": "A name hidden in 3-Across, forward (5)" }
+        ]
+      }
+    }
+  ]
+}

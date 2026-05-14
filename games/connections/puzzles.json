@@ -1,0 +1,31 @@
+{
+  "puzzles": [
+    {
+      "id": "local-1",
+      "title": "Starter Puzzle",
+      "source": "admin",
+      "categories": [
+        {
+          "name": "Things Cveti says constantly",
+          "color": "yellow",
+          "words": ["WORD1", "WORD2", "WORD3", "WORD4"]
+        },
+        {
+          "name": "Geo's obsessions",
+          "color": "green",
+          "words": ["WORD5", "WORD6", "WORD7", "WORD8"]
+        },
+        {
+          "name": "Things that always happen at game night",
+          "color": "blue",
+          "words": ["WORD9", "WORD10", "WORD11", "WORD12"]
+        },
+        {
+          "name": "Inside joke references",
+          "color": "purple",
+          "words": ["WORD13", "WORD14", "WORD15", "WORD16"]
+        }
+      ]
+    }
+  ]
+}
