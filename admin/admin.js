@@ -6,7 +6,7 @@
 // Change ADMIN_CODE below to something only you know.
 // ==========================================
 
-const ADMIN_CODE = 'cveti2024'; // <-- CHANGE THIS
+const ADMIN_CODE = 'cveti-geo-autism-game'; // <-- CHANGE THIS
 
 let unlocked = false;
 

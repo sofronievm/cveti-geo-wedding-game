@@ -7,14 +7,14 @@
         {
           "id": 1,
           "type": "multiple_choice",
-          "question": "[Replace] What is the most iconic thing Cveti has ever said?",
+          "question": "What is the most iconic thing Cveti has ever said?",
           "options": ["Option A", "Option B", "Option C", "Option D"],
           "answer": "Option A"
         },
         {
           "id": 2,
           "type": "multiple_choice",
-          "question": "[Replace] Which of these is a Georg speciality?",
+          "question": "[Replace] Which of these is a Geo speciality?",
           "options": ["Option A", "Option B", "Option C", "Option D"],
           "answer": "Option B"
         },

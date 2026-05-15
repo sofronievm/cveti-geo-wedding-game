@@ -130,8 +130,8 @@ function renderGame() {
 
     <div class="crossword-wrapper">
       <div class="crossword-grid" id="xwGrid"
-        style="grid-template-columns: repeat(${puzzle.size}, 40px);
-               grid-template-rows: repeat(${puzzle.size}, 40px);">
+        style="grid-template-columns: repeat(${puzzle.size}, 60px);
+               grid-template-rows: repeat(${puzzle.size}, 60px);">
       </div>
     </div>
 
