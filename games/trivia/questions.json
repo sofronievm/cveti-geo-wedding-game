@@ -7,37 +7,30 @@
         {
           "id": 1,
           "type": "multiple_choice",
-          "question": "What is the most iconic thing Cveti has ever said?",
-          "options": ["Option A", "Option B", "Option C", "Option D"],
-          "answer": "Option A"
+          "question": "Как определя клекциите от китари и винили на Гео?",
+          "options": ["Финтифлюшки", "Простотии", "Неговоро съкровище", "Прахосъбирачки"],
+          "answer": "Прахосъбирачки"
         },
         {
           "id": 2,
           "type": "multiple_choice",
-          "question": "[Replace] Which of these is a Geo speciality?",
-          "options": ["Option A", "Option B", "Option C", "Option D"],
-          "answer": "Option B"
+          "question": "Споре Гео, какво много обича да прави Цвети като има свободно време?",
+          "options": ["Готви", "Дърви на думи", "Чисти", "Да му досажда"],
+          "answer": "Дърви на думи"
         },
         {
           "id": 3,
-          "type": "typed",
-          "question": "[Replace] What is the name of the first inside joke? (case-insensitive)",
-          "answer": "example",
-          "hint": "Think back to that one time…"
+          "type": "multiple_choice",
+          "question": "Къде са се запознали Гео и Цвети?",
+           "options": ["В университета", "ресторант \"Светла\"", "Карусел", "На протестите 2013-та"],
+          "answer": "Карусел"
         },
         {
           "id": 4,
           "type": "multiple_choice",
-          "question": "[Replace] What year did the legendary event happen?",
+          "question": "Кога са се запознали Гео и Цвети?",
           "options": ["2020", "2021", "2022", "2023"],
           "answer": "2022"
-        },
-        {
-          "id": 5,
-          "type": "typed",
-          "question": "[Replace] Finish the quote: 'The thing about _____ is…'",
-          "answer": "everything",
-          "hint": "It's a classic line."
         }
       ]
     }
