@@ -1,4 +1,4 @@
-# cveti-geo-autism-game
+# cveti-geo-wedding-game
 
 A private games website for you and your friends — Wordle, Connections, Crossword, and Trivia, all with inside jokes baked in.
 
