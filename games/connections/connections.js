@@ -200,24 +200,36 @@ function submitSelection() {
     const matches  = selectedWords.filter(w => catWords.includes(w)).length;
 
     if (matches === 4) {
-      // Correct!
-      cat.words.forEach(w => {
-        const t = tiles.find(x => x.word === w.toUpperCase());
-        if (t) t.solved = true;
+      // Light up the 4 tiles in their group color before collapsing
+      const grid = document.getElementById('connGrid');
+      selected.forEach(word => {
+        const tileEl = [...grid.querySelectorAll('.conn-tile')].find(el => el.textContent.trim() === word);
+        if (tileEl) {
+          tileEl.classList.remove('selected');
+          tileEl.classList.add(`correct-${cat.color}`, 'conn-tile-pop');
+        }
       });
-      solvedGroups++;
-      selected.clear();
-      renderSolvedGroup(cat);
-      renderGrid();
-      updateSubmitBtn();
 
-      if (solvedGroups === puzzle.categories.length) {
-        gameOver = true;
-        markPlayed(puzzle.id);
-        const scoreVal = Math.max(1, MAX_MISTAKES - mistakes + 1) * 10;
-        submitScore('connections', scoreVal, `Solved with ${mistakes} mistake(s)`);
-        setTimeout(() => showResult(true, `Solved! ${mistakes} mistake${mistakes !== 1 ? 's' : ''}.`), 300);
-      }
+      setTimeout(() => {
+        cat.words.forEach(w => {
+          const t = tiles.find(x => x.word === w.toUpperCase());
+          if (t) t.solved = true;
+        });
+        solvedGroups++;
+        selected.clear();
+        renderSolvedGroup(cat);
+        renderGrid();
+        updateSubmitBtn();
+
+        if (solvedGroups === puzzle.categories.length) {
+          gameOver = true;
+          markPlayed(puzzle.id);
+          const scoreVal = Math.max(1, MAX_MISTAKES - mistakes + 1) * 10;
+          submitScore('connections', scoreVal, `Solved with ${mistakes} mistake(s)`);
+          setTimeout(() => showResult(true, `Solved! ${mistakes} mistake${mistakes !== 1 ? 's' : ''}.`), 300);
+        }
+      }, 700);
+
       return;
     }
 

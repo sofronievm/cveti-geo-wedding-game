@@ -6,24 +6,24 @@
       "source": "admin",
       "categories": [
         {
-          "name": "Things Cveti says constantly",
+          "name": "Неща, които често можем да чуем Цвети да казва",
           "color": "yellow",
-          "words": ["PENIS", "AUTISM", "MISHI", "BURGERS"]
+          "words": ["А ОМГ ВЕРНОООО!", "КУИЗ?!", "МИшшшИИИИИ", "Ъъъ, к'во шсе яде?!"]
         },
         {
-          "name": "Geo's obsessions",
+          "name": "Неща, без които не може Гео",
           "color": "green",
-          "words": ["Guitar", "Keyboard", "Vynil", "Insulin"]
+          "words": ["Китара", "Инсулин", "Цвети", "Още една татуировка"]
         },
         {
-          "name": "Places",
+          "name": "Запомнящи се приключения, които сте имали заедно",
           "color": "blue",
-          "words": ["LIVERPOOL", "SOFIA", "TRYAVNA", "VARNA"]
+          "words": ["Лодка", "Прага", "Милано", "Сватба"]
         },
         {
-          "name": "Inside joke references",
+          "name": "Истински места, ама ги променихме, щото сме тролове кат тая пача от NYT Connections",
           "color": "purple",
-          "words": ["WORD13", "WORD14", "WORD15", "WORD16"]
+          "words": ["Трябвна", "Варана", "Грънция", "Софка"]
         }
       ]
     }

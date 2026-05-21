@@ -49,10 +49,10 @@ function renderSelector() {
         ${words.map((w, i) => {
           const p = played[i];
           const badge = p
-            ? `<span class="puzzle-played-badge">${p.solved ? `✅ ${p.attempts}/6` : '❌ played'}</span>`
+            ? `<span class="puzzle-played-badge">${p.solved ? `✅ ${p.attempts}/6` : '❌'}</span>`
             : '';
           return `<li class="puzzle-list-item${p ? ' played' : ''}" data-index="${i}">
-                    <span>Puzzle #${i + 1}</span>${badge}
+                    <span class="puzzle-num">#${i + 1}</span>${badge}
                   </li>`;
         }).join('')}
       </ul>
@@ -63,6 +63,7 @@ function renderSelector() {
   });
 
   document.getElementById('gameArea').style.display = 'none';
+  section.style.width = '100%';
   section.style.display = 'block';
 }
 
@@ -121,9 +122,9 @@ function setTile(r, c, letter, state) {
 
 // ---- Keyboard ----
 const KEY_ROWS = [
-  ['Q','W','E','R','T','Y','U','I','O','P'],
-  ['A','S','D','F','G','H','J','K','L'],
-  ['ENTER','Z','X','C','V','B','N','M','⌫']
+['Я','В','Е','Р','Т','Й','У','И','О','П','Ш','Щ'],
+['А','С','Д','Ф','Г','Х','Ж','К','Л','Ю','Ъ'],
+['ENTER','З','Ь','Ц','Ч','Б','Н','М','⌫']
 ];
 
 function renderKeyboard() {
@@ -163,7 +164,7 @@ function handleKeyDown(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Enter')     handleKey('ENTER');
   else if (e.key === 'Backspace') handleKey('BACKSPACE');
-  else if (/^[a-zA-Z]$/.test(e.key)) handleKey(e.key.toUpperCase());
+  else if (/^[\u0400-\u04FF]$/.test(e.key)) handleKey(e.key.toUpperCase());
 }
 
 function handleKey(key) {
@@ -177,7 +178,7 @@ function handleKey(key) {
     }
   } else if (key === 'ENTER') {
     submitGuess();
-  } else if (/^[A-Z]$/.test(key)) {
+  } else if (/^[\u0410-\u044F\u0400-\u04FF]$/.test(key)) {
     if (currentCol < COLS) {
       board[currentRow][currentCol] = key;
       setTile(currentRow, currentCol, key, 'filled');
