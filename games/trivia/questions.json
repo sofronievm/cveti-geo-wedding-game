@@ -31,6 +31,20 @@
           "question": "Кога са се запознали Гео и Цвети?",
           "options": ["2020", "2021", "2022", "2023"],
           "answer": "2022"
+        },
+        {
+          "id": 5,
+          "type": "multiple_choice",
+          "question": "Kое е най-скандалното име, с което са наричали Цвети колегите?",
+          "options": ["Stevtlina", "Tsvelina", "Tseveletila", "Tselina"],
+          "answer": "Tseveletila"
+        },
+        {
+          "id": 6,
+          "type": "multiple_choice",
+          "question": "Kак се е казвала пънк рок групата на Гео?",
+          "options": ["Flyswatter", "Ratcatcher", "Go e mil", "Geo and the Geese"],
+          "answer": "Flyswatter"
         }
       ]
     }

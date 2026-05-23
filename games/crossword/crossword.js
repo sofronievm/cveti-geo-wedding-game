@@ -282,7 +282,7 @@ function handleCellKey(e, r, c) {
 }
 
 function handleCellInput(e, r, c) {
-  const val = e.target.value.replace(/[^a-zA-Z]/g, '').slice(-1).toUpperCase();
+  const val = e.target.value.replace(/[^\u0400-\u04FF]/g, '').slice(-1).toUpperCase();
   e.target.value = val;
   userGrid[r][c] = val;
   // Remove check classes

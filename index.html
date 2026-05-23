@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cveti-geo-autism-game</title>
+  <title>Cveti & Geo's Wedding Games</title>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
@@ -11,7 +11,7 @@
   <!-- ── Header ── -->
   <header class="site-header">
     <div class="header-inner">
-      <span class="site-title">cveti-geo-autism-game</span>
+      <a href="./" class="site-title">Черешката на Сватбената Торта</a>
       <div class="header-actions">
         <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
           <span id="themeIcon">☀️</span>
@@ -29,47 +29,19 @@
     <button class="link-btn" id="changeNickBtn">change name</button>
   </div>
 
-  <!-- ── Games grid ── -->
+  <!-- ── Main ── -->
   <main class="main-content">
-    <div class="games-grid">
 
-      <a href="games/wordle/" class="game-card">
-        <div class="game-card-icon">🔤</div>
-        <div class="game-card-body">
-          <h2 class="game-card-title">Wordle</h2>
-          <p class="game-card-desc">Guess the 5-letter word in 6 tries.</p>
-        </div>
-      </a>
-
-      <a href="games/connections/" class="game-card">
-        <div class="game-card-icon">🧩</div>
-        <div class="game-card-body">
-          <h2 class="game-card-title">Connections</h2>
-          <p class="game-card-desc">Find the four groups hiding in sixteen words.</p>
-        </div>
-      </a>
-
-      <a href="games/crossword/" class="game-card">
-        <div class="game-card-icon">📰</div>
-        <div class="game-card-body">
-          <h2 class="game-card-title">Crossword</h2>
-          <p class="game-card-desc">Fill the grid using across &amp; down clues.</p>
-        </div>
-      </a>
-
-      <a href="games/trivia/" class="game-card">
-        <div class="game-card-icon">❓</div>
-        <div class="game-card-body">
-          <h2 class="game-card-title">Trivia</h2>
-          <p class="game-card-desc">How well do you know the lore?</p>
-        </div>
-      </a>
-
+    <!-- Welcome header -->
+    <div class="start-screen">
+      <div class="start-screen-emoji">&#x1F352;</div>
+      <h1 class="start-screen-title">Ready to play?</h1>
+      <p class="start-screen-desc">Потопете се в света на нашия общ аутизъм, като изиграете тези скромни пъзелчета</p>
     </div>
 
-    <div class="submit-section">
-      <a href="submit/" class="btn-outline">+ Submit a Connections puzzle</a>
-    </div>
+    <!-- Level grid -->
+    <div id="gamesGrid" class="games-grid"></div>
+
   </main>
 
   <!-- ── Nickname Modal ── -->

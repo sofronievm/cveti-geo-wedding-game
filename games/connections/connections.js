@@ -238,12 +238,9 @@ function submitSelection() {
     }
   }
 
-  // Wrong guess
+  // Wrong guess — keep selection, just shake and deduct a mistake
   mistakes++;
   updateMistakeDots();
-  selected.clear();
-  renderGrid();
-  updateSubmitBtn();
   shakeGrid();
 
   if (mistakes >= MAX_MISTAKES) {
