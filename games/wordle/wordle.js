@@ -6,6 +6,7 @@ const ROWS = 6;
 const COLS = 5;
 
 let words        = [];
+let validWords   = new Set();
 let currentWord  = '';
 let currentRow   = 0;
 let currentCol   = 0;
@@ -23,8 +24,20 @@ async function init() {
     words = data.words.map(w => w.toUpperCase().trim()).filter(w => w.length === COLS);
   } catch (e) {
     console.error('Could not load words.json', e);
-    words = ['CVETI'];
+    words = ['ЦВЕТИ'];
   }
+
+  // Load valid words dictionary (answer words are always valid)
+  try {
+    const res  = await fetch('valid-words.json');
+    const data = await res.json();
+    data.words.forEach(w => validWords.add(w.toUpperCase().trim()));
+  } catch (e) {
+    console.warn('Could not load valid-words.json — word validation disabled');
+  }
+  // Always allow all answer words
+  words.forEach(w => validWords.add(w));
+
   renderSelector();
 }
 
@@ -212,12 +225,19 @@ function evaluateGuess(guess) {
 
 function submitGuess() {
   if (currentCol < COLS) {
-    showToast('Not enough letters');
+    showToast('Нямате 5 букви');
     shakeRow(currentRow);
     return;
   }
 
-  const guess  = board[currentRow].join('');
+  const guess = board[currentRow].join('');
+
+  if (validWords.size > 0 && !validWords.has(guess)) {
+    showToast('Непозната дума!');
+    shakeRow(currentRow);
+    return;
+  }
+
   const result = evaluateGuess(guess);
 
   // Reveal tiles with staggered flip animation

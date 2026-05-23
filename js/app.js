@@ -78,8 +78,14 @@ async function loadLeaderboard(game) {
   if (!leaderboardContent) return;
   leaderboardContent.innerHTML = '<p class="loading">Loading…</p>';
   try {
-    let query = db.collection('scores').orderBy('timestamp', 'desc').limit(200);
-    if (game !== 'all') query = query.where('game', '==', game);
+    // Using orderBy + where on different fields requires a composite Firestore index.
+    // Avoid that by only using orderBy for the "all" tab, and where-only for specific games.
+    let query;
+    if (game === 'all') {
+      query = db.collection('scores').orderBy('timestamp', 'desc').limit(200);
+    } else {
+      query = db.collection('scores').where('game', '==', game).limit(200);
+    }
     const snap = await query.get();
 
     if (snap.empty) {
@@ -87,17 +93,31 @@ async function loadLeaderboard(game) {
       return;
     }
 
-    // Aggregate: best score per (nickname, game)
-    const map = {};
+    // Aggregate:
+    //   "all" tab  → one row per player, total = sum of best score per game
+    //   game tab   → one row per player, best single score for that game
+    const byPlayerGame = {};
     snap.forEach(doc => {
       const d = doc.data();
       const key = `${d.nickname}__${d.game}`;
-      if (!map[key]) map[key] = { nickname: d.nickname, game: d.game, best: d.score, plays: 0 };
-      if (d.score > map[key].best) map[key].best = d.score;
-      map[key].plays++;
+      if (!byPlayerGame[key]) byPlayerGame[key] = { nickname: d.nickname, game: d.game, best: d.score, plays: 0 };
+      if (d.score > byPlayerGame[key].best) byPlayerGame[key].best = d.score;
+      byPlayerGame[key].plays++;
     });
 
-    const rows = Object.values(map).sort((a, b) => b.best - a.best).slice(0, 25);
+    let rows;
+    if (game === 'all') {
+      // Sum each player's best score across all games
+      const byPlayer = {};
+      Object.values(byPlayerGame).forEach(entry => {
+        if (!byPlayer[entry.nickname]) byPlayer[entry.nickname] = { nickname: entry.nickname, total: 0, plays: 0 };
+        byPlayer[entry.nickname].total += entry.best;
+        byPlayer[entry.nickname].plays += entry.plays;
+      });
+      rows = Object.values(byPlayer).sort((a, b) => b.total - a.total).slice(0, 25);
+    } else {
+      rows = Object.values(byPlayerGame).sort((a, b) => b.best - a.best).slice(0, 25);
+    }
     const medals = ['🥇', '🥈', '🥉'];
 
     leaderboardContent.innerHTML = `
@@ -106,8 +126,7 @@ async function loadLeaderboard(game) {
           <tr>
             <th>#</th>
             <th>Player</th>
-            ${game === 'all' ? '<th>Game</th>' : ''}
-            <th>Best</th>
+            <th>${game === 'all' ? 'Total' : 'Best'}</th>
             <th>Plays</th>
           </tr>
         </thead>
@@ -116,8 +135,7 @@ async function loadLeaderboard(game) {
             <tr>
               <td><span class="rank-medal">${medals[i] || i + 1}</span></td>
               <td><strong>${escapeHtml(r.nickname)}</strong></td>
-              ${game === 'all' ? `<td>${escapeHtml(r.game)}</td>` : ''}
-              <td>${r.best}</td>
+              <td>${game === 'all' ? r.total : r.best}</td>
               <td>${r.plays}</td>
             </tr>
           `).join('')}
@@ -185,3 +203,60 @@ async function submitScore(game, score, details = '') {
     console.warn('Score save failed (Firebase not configured?):', e.message);
   }
 }
+
+// ==========================================
+// Home page — Level system
+// ==========================================
+
+const GAMES = [
+  { id: 'wordle',      icon: '🔤', title: 'Wordle',      url: 'games/wordle/',      desc: 'Guess the 5-letter word in 6 tries.' },
+  { id: 'connections', icon: '🧩', title: 'Connections', url: 'games/connections/', desc: 'Find the four groups hiding in sixteen words.' },
+  { id: 'crossword',   icon: '📰', title: 'Crossword',   url: 'games/crossword/',   desc: 'Fill the grid using across & down clues.' },
+  { id: 'trivia',      icon: '❓', title: 'Trivia',       url: 'games/trivia/',      desc: 'How well do you know the lore?' },
+];
+
+const LEVEL_ORDER_KEY = 'cag_level_order';
+
+function getLevelOrder() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LEVEL_ORDER_KEY));
+    if (Array.isArray(stored) && stored.length === GAMES.length) return stored;
+  } catch {}
+  return null;
+}
+
+function createLevelOrder() {
+  const indices = GAMES.map((_, i) => i);
+  // Fisher-Yates shuffle
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  localStorage.setItem(LEVEL_ORDER_KEY, JSON.stringify(indices));
+  return indices;
+}
+
+function renderLevelGrid(order) {
+  const grid = document.getElementById('gamesGrid');
+  if (!grid) return;
+
+  grid.innerHTML = order.map((gameIdx, levelIdx) => {
+    const g = GAMES[gameIdx];
+    return `
+      <a href="${g.url}" class="game-card">
+        <div class="level-label">Level ${levelIdx + 1}</div>
+        <div class="game-card-icon">${g.icon}</div>
+        <div class="game-card-body">
+          <h2 class="game-card-title">${g.title}</h2>
+          <p class="game-card-desc">${g.desc}</p>
+        </div>
+      </a>`;
+  }).join('');
+}
+
+(function initHomePage() {
+  const grid = document.getElementById('gamesGrid');
+  if (!grid) return; // not on the home page
+  const order = getLevelOrder() || createLevelOrder();
+  renderLevelGrid(order);
+})();
