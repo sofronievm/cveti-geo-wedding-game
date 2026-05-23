@@ -45,7 +45,7 @@
    ========================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 16px; scroll-behavior: smooth; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -56,7 +56,7 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-button { cursor: pointer; font-family: inherit; border: none; background: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; touch-action: manipulation; }
 h1, h2, h3 { font-weight: 700; line-height: 1.2; }
 
 /* ==========================================
@@ -88,9 +88,13 @@ h1, h2, h3 { font-weight: 700; line-height: 1.2; }
   font-weight: 900;
   letter-spacing: -0.5px;
   text-transform: lowercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
-.header-actions { display: flex; gap: 0.25rem; align-items: center; }
+.header-actions { display: flex; gap: 0.25rem; align-items: center; flex-shrink: 0; }
 
 .btn-icon {
   width: 2.25rem;
@@ -394,6 +398,10 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   gap: 1.5rem;
 }
 
+@media (max-width: 380px) {
+  .game-body { padding: 1rem 0.75rem; gap: 1.25rem; }
+}
+
 /* ==========================================
    PUZZLE SELECTOR
    ========================================== */
@@ -479,7 +487,9 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   font-weight: 600;
   animation: toastIn 0.2s ease, toastOut 0.3s ease 1.7s forwards;
   pointer-events: none;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: min(320px, calc(100vw - 2rem));
+  text-align: center;
 }
 @keyframes toastIn  { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes toastOut { to { opacity: 0; transform: translateY(-8px); } }
@@ -531,11 +541,12 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   flex-direction: column;
   gap: 6px;
 }
-.keyboard-row { display: flex; justify-content: center; gap: 4px; }
+.keyboard-row { display: flex; justify-content: center; gap: 4px; width: 100%; }
 .key {
   height: 58px;
-  min-width: 43px;
-  padding: 0 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 700;
@@ -550,7 +561,7 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   align-items: center;
   justify-content: center;
 }
-.key.wide { min-width: 65px; font-size: 0.75rem; }
+.key.wide { flex: 1.5; font-size: 0.75rem; }
 .key.correct { background: var(--correct); color: white; }
 .key.present { background: var(--present); color: white; }
 .key.absent  { background: var(--absent);  color: white; }
@@ -558,8 +569,8 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
 
 @media (max-width: 400px) {
   .wordle-tile { width: 52px; height: 52px; font-size: 1.6rem; }
-  .key { height: 50px; min-width: 32px; }
-  .key.wide { min-width: 50px; }
+  .key { height: 46px; font-size: 0.7rem; }
+  .keyboard-row { gap: 3px; }
 }
 
 /* ==========================================
@@ -587,6 +598,8 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   padding: 0.5rem;
   line-height: 1.2;
   user-select: none;
+  overflow-wrap: break-word;
+  word-break: break-word;
   transition: background 0.1s, transform 0.1s;
 }
 .conn-tile.selected { background: var(--accent-light); border-color: var(--accent); transform: scale(1.04); }
@@ -650,8 +663,8 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   border: 2px solid var(--text);
 }
 .xw-cell {
-  width: 60px;
-  height: 60px;
+  width: var(--xw-cell-size, 60px);
+  height: var(--xw-cell-size, 60px);
   background: var(--bg);
   display: flex;
   align-items: center;
@@ -669,7 +682,7 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   width: 100%;
   height: 100%;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: clamp(0.75rem, calc(var(--xw-cell-size, 60px) * 0.42), 1.5rem);
   font-weight: 700;
   text-transform: uppercase;
   background: transparent;
@@ -685,7 +698,7 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   position: absolute;
   top: 2px;
   left: 3px;
-  font-size: 0.65rem;
+  font-size: clamp(0.45rem, calc(var(--xw-cell-size, 60px) * 0.17), 0.65rem);
   font-weight: 700;
   color: var(--text-muted);
   z-index: 3;
@@ -694,31 +707,15 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
 }
 .xw-cell.active .xw-cell-number { color: rgba(255,255,255,0.7); }
 
-@media (max-width: 600px) {
-  .xw-cell {
-    width: 50px;
-    height: 50px;
-  }
-  .xw-cell-input {
-    font-size: 1.25rem;
-  }
-  .xw-cell-number {
-    font-size: 0.55rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .xw-cell {
-    width: 45px;
-    height: 45px;
-  }
-  .xw-cell-input {
-    font-size: 1.1rem;
-  }
-}
+/* xw-cell sizing is handled dynamically via --xw-cell-size CSS variable set by crossword.js */
 
 .crossword-clues { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 @media (max-width: 500px) { .crossword-clues { grid-template-columns: 1fr; } }
+
+@media (max-width: 400px) {
+  .conn-tile { font-size: 0.72rem; padding: 0.35rem; }
+  .connections-grid { gap: 6px; }
+}
 
 .clue-section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.75rem; }
 .clue-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }

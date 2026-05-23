@@ -13,6 +13,14 @@ let clueMap       = {};      // number+dir → { row, col, cells: [[r,c]...] }
 
 const PLAYED_KEY = 'cag_xw_played';
 
+// ---- Responsive cell sizing ----
+function getCellSize(gridSize) {
+  const padding = window.innerWidth <= 380 ? 24 : 32;
+  const available = Math.min(window.innerWidth - padding, 568);
+  const cellPx = Math.floor((available - (gridSize - 1) * 2) / gridSize);
+  return Math.max(Math.min(cellPx, 60), 28);
+}
+
 // ---- Load puzzles ----
 async function init() {
   try {
@@ -124,14 +132,14 @@ function computeNumbers() {
 
 // ---- Render ----
 function renderGame() {
+  const cellPx = getCellSize(puzzle.size);
   const area = document.getElementById('gameArea');
   area.innerHTML = `
     <p style="font-size:0.8rem;color:var(--text-muted)">${escapeHtml(puzzle.title)}</p>
 
     <div class="crossword-wrapper">
       <div class="crossword-grid" id="xwGrid"
-        style="grid-template-columns: repeat(${puzzle.size}, 60px);
-               grid-template-rows: repeat(${puzzle.size}, 60px);">
+        style="--xw-cell-size:${cellPx}px; grid-template-columns: repeat(${puzzle.size}, ${cellPx}px); grid-template-rows: repeat(${puzzle.size}, ${cellPx}px);">
       </div>
     </div>
 
@@ -456,6 +464,17 @@ function checkComplete() {
     banner.className = 'result-banner show win';
   }
 }
+
+// ---- Resize: update grid cell size on orientation change ----
+window.addEventListener('resize', () => {
+  if (!puzzle) return;
+  const grid = document.getElementById('xwGrid');
+  if (!grid) return;
+  const cellPx = getCellSize(puzzle.size);
+  grid.style.setProperty('--xw-cell-size', `${cellPx}px`);
+  grid.style.gridTemplateColumns = `repeat(${puzzle.size}, ${cellPx}px)`;
+  grid.style.gridTemplateRows = `repeat(${puzzle.size}, ${cellPx}px)`;
+});
 
 // ---- Boot ----
 init();
