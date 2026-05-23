@@ -689,10 +689,12 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
   border: none;
   outline: none;
   color: var(--text);
+  -webkit-text-fill-color: var(--text);
+  -webkit-appearance: none;
   caret-color: transparent;
   z-index: 2;
 }
-.xw-cell.active .xw-cell-input { color: white; }
+.xw-cell.active .xw-cell-input { color: white; -webkit-text-fill-color: white; }
 
 .xw-cell-number {
   position: absolute;
@@ -732,8 +734,8 @@ label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display:
 .clue-item.active { background: var(--accent-light); color: var(--accent); }
 .clue-item .clue-num { font-weight: 700; min-width: 1.5rem; }
 
-.xw-cell.revealed { color: var(--correct); }
-.xw-cell.wrong-cell { color: #dc3545; }
+.xw-cell.revealed .xw-cell-input { color: var(--correct); -webkit-text-fill-color: var(--correct); }
+.xw-cell.wrong-cell .xw-cell-input { color: #dc3545; -webkit-text-fill-color: #dc3545; }
 
 .crossword-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
 
